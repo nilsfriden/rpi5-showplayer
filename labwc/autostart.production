@@ -1,0 +1,22 @@
+#!/bin/bash
+# ============================================================
+# RPi5 Show Player — Production Autostart
+# Stripped desktop: no panel, no wallpaper, no notifications
+# Only runs what's needed: display config, Chataigne, show player
+# ============================================================
+
+# --- Display management (keeps multi-display layout working) ---
+/usr/bin/kanshi &
+
+# --- Disable screen blanking ---
+sleep 2
+wlr-randr --output HDMI-A-1 --dpms-off-disabled 2>/dev/null
+wlr-randr --output HDMI-A-2 --dpms-off-disabled 2>/dev/null
+
+# --- Start Chataigne ---
+/home/admin/showplayer/Chataigne-linux-aarch64-1.10.3.AppImage &
+
+# --- Start Show Player ---
+sleep 3
+cd /home/admin/showplayer
+python3 showplayer.py &

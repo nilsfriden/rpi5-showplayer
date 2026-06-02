@@ -1,0 +1,25 @@
+# Media files (too large for git)
+media/screen1/*.mp4
+media/screen1/*.mkv
+media/screen1/*.mov
+media/screen2/*.mp4
+media/screen2/*.mkv
+media/screen2/*.mov
+
+# Project config (contains machine-specific settings)
+show.yaml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime
+/tmp/showplayer_*.sock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Chataigne
+*.noisette

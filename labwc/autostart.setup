@@ -1,0 +1,19 @@
+#!/bin/bash
+# ============================================================
+# RPi5 Show Player — Setup Autostart
+# Full desktop with Chataigne and show player in windowed mode
+# ============================================================
+
+# --- Normal desktop ---
+/usr/bin/lwrespawn /usr/bin/pcmanfm --desktop --profile LXDE-pi &
+/usr/bin/lwrespawn /usr/bin/wf-panel-pi &
+/usr/bin/kanshi &
+/usr/bin/lxsession-xdg-autostart
+
+# --- Start Chataigne ---
+/home/admin/showplayer/Chataigne-linux-aarch64-1.10.3.AppImage &
+
+# --- Start Show Player (windowed mode — set fullscreen: false in show.yaml) ---
+sleep 3
+cd /home/admin/showplayer
+python3 showplayer.py &

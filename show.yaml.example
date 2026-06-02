@@ -1,0 +1,42 @@
+# ============================================================
+# RPi5 Show Player — Project Configuration
+# Config version: 1.4
+# ============================================================
+
+project:
+  name: "Test Show"
+
+# --- Media Root ------------------------------------------------
+media_root: "media/"
+
+# --- Screen Outputs -------------------------------------------
+# fs_screen: display index for mpv (0 = first display, 1 = second)
+# Use `wlr-randr` to check display order
+screens:
+  screen1:
+    fs_screen: 0
+  screen2:
+    fs_screen: 1
+
+# --- Transport -------------------------------------------------
+transport:
+  autoplay: false                  # true = start looping on launch
+                                   # false = wait for OSC command
+  fullscreen: true                 # true = fullscreen on assigned displays
+                                   # false = windowed (for development/setup)
+
+# --- Sync ------------------------------------------------------
+sync:
+  enabled: true                    # Enable drift correction between screens
+  threshold_ms: 75                 # Correct if drift exceeds this (ms)
+  check_interval_ms: 15000          # How often to check drift (ms)
+
+# --- OSC Network -----------------------------------------------
+osc:
+  listen_port: 9000
+  report_to: "127.0.0.1"          # Change to Chataigne machine IP if remote
+  report_port: 9001
+
+# --- Recovery ---------------------------------------------------
+recovery:
+  watchdog_timeout_s: 0            # 0 = disabled; seconds before restarting stalled mpv
