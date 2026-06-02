@@ -1,6 +1,6 @@
 """
 RPi5 Show Player
-Version: 1.4
+Version: 1.5
 =============
 Dual-output video playback engine controlled via OSC.
 Uses mpv for playback with JSON IPC for control.
@@ -11,7 +11,7 @@ Usage:
   python3 showplayer.py --config path/to/show.yaml
 """
 
-VERSION = "1.4"
+VERSION = "1.5"
 
 import sys
 import os
@@ -166,6 +166,7 @@ class Screen:
         if os.path.exists(self.socket_path):
             os.unlink(self.socket_path)
 
+        fs_screen_name = self.screen_config.get("fs_screen_name")
         fs_screen = self.screen_config.get("fs_screen", 0)
 
         cmd = [
@@ -182,11 +183,14 @@ class Screen:
         ]
 
         if self.fullscreen:
-            cmd.extend([
-                "--fs",
-                f"--fs-screen={fs_screen}",
-                "--ontop",
-            ])
+            cmd.append("--fs")
+            if fs_screen_name:
+                cmd.append(f"--fs-screen-name={fs_screen_name}")
+            else:
+                cmd.append(f"--fs-screen={fs_screen}")
+            cmd.append("--ontop")
+
+        display_info = fs_screen_name or f"index {fs_screen}"
 
         self.process = subprocess.Popen(
             cmd,
@@ -198,7 +202,7 @@ class Screen:
         for _ in range(50):  # 5 seconds max
             time.sleep(0.1)
             if os.path.exists(self.socket_path) and self.ipc.is_available():
-                log.info(f"[{self.name}] mpv started (pid={self.process.pid}, fs-screen={fs_screen})")
+                log.info(f"[{self.name}] mpv started (pid={self.process.pid}, display={display_info})")
                 return True
 
         log.error(f"[{self.name}] mpv failed to start")

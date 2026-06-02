@@ -10,13 +10,15 @@ project:
 media_root: "media/"
 
 # --- Screen Outputs -------------------------------------------
-# fs_screen: display index for mpv (0 = first display, 1 = second)
-# Use `wlr-randr` to check display order
+# fs_screen_name: Wayland output name (use `wlr-randr` to find names)
+#                 Preferred — guarantees correct display regardless of boot order
+# fs_screen:      display index fallback (0 = first, 1 = second)
+#                 Order may change between boots — avoid in production
 screens:
   screen1:
-    fs_screen: 0
+    fs_screen_name: "HDMI-A-1"
   screen2:
-    fs_screen: 1
+    fs_screen_name: "HDMI-A-2"
 
 # --- Transport -------------------------------------------------
 transport:

@@ -185,13 +185,13 @@ project:
 media_root: "media/"               # Path to media folder (relative to config file or absolute)
 
 # --- Screen Outputs -------------------------------------------
-# fs_screen: display index for mpv --fs-screen (0 = first display, 1 = second)
-# Use `wlr-randr` to check display order
+# fs_screen_name: Wayland output name (use `wlr-randr` to find names)
+#                 Guarantees correct display regardless of boot order
 screens:
   screen1:
-    fs_screen: 0                    # First display
+    fs_screen_name: "HDMI-A-1"
   screen2:
-    fs_screen: 1                    # Second display
+    fs_screen_name: "HDMI-A-2"
 
 # --- Transport -------------------------------------------------
 transport:
